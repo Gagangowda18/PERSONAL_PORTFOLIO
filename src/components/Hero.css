@@ -1,0 +1,311 @@
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 10rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* Typography & Layout */
+.hero-greeting {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    color: var(--text-pure);
+    letter-spacing: -2px;
+}
+
+.title-accent {
+    display: block;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+    font-weight: 700;
+    letter-spacing: 0;
+    margin-top: 0.5rem;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-dark);
+    max-width: 580px;
+    margin-bottom: 3.5rem;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+/* Call to Action Buttons */
+.hero-cta {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+/* 3D Visual Floating Display & Terminal */
+.hero-visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+    /* Enhanced perspective */
+}
+
+.terminal-window {
+    width: 100%;
+    max-width: 550px;
+    background: rgba(8, 8, 12, 0.65);
+    border-radius: 20px;
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 40px 80px -20px rgba(0, 0, 0, 0.8),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+        0 0 40px rgba(99, 102, 241, 0.15);
+    /* Purple glow */
+    transform: rotateY(-15deg) rotateX(10deg) translateZ(50px);
+    transform-style: preserve-3d;
+    animation: floatTerminal 10s ease-in-out infinite alternate;
+    position: relative;
+    z-index: 5;
+}
+
+.terminal-header {
+    display: flex;
+    gap: 8px;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.03);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    align-items: center;
+}
+
+.terminal-header::after {
+    content: 'developer@ai-core:~';
+    margin-left: auto;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.mac-btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.close {
+    background: #ff5f56;
+}
+
+.minimize {
+    background: #ffbd2e;
+}
+
+.expand {
+    background: #27c93f;
+}
+
+.terminal-body {
+    padding: 30px;
+    font-family: 'Fira Code', 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    text-align: left;
+    color: var(--text-pure);
+}
+
+/* Typing animation logic */
+.terminal-body pre code {
+    display: block;
+}
+
+.keyword {
+    color: #ff7b72;
+    font-weight: 600;
+}
+
+.variable {
+    color: #79c0ff;
+}
+
+.property {
+    color: #d2a8ff;
+}
+
+.string {
+    color: #a5d6ff;
+}
+
+.comment {
+    color: #8b949e;
+    font-style: italic;
+}
+
+.method {
+    color: #f2cc60;
+}
+
+.floating-node {
+    position: absolute;
+    padding: 0.8rem 1.6rem;
+    border-radius: 100px;
+    background: rgba(20, 20, 25, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-pure);
+    font-family: var(--font-display);
+    font-weight: 600;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    animation: floatNodes 6s infinite alternate ease-in-out;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.floating-node::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.node-1 {
+    top: 10%;
+    right: -5%;
+    border-left: 2px solid #61DAFB;
+    animation-delay: 0s;
+}
+
+.node-1::before {
+    background: #61DAFB;
+    box-shadow: 0 0 10px #61DAFB;
+}
+
+.node-2 {
+    bottom: 20%;
+    left: -10%;
+    border-left: 2px solid #FF6F00;
+    animation-delay: -2s;
+}
+
+.node-2::before {
+    background: #FF6F00;
+    box-shadow: 0 0 10px #FF6F00;
+}
+
+.node-3 {
+    top: 45%;
+    left: -15%;
+    border-left: 2px solid #8B5CF6;
+    animation-delay: -4s;
+}
+
+.node-3::before {
+    background: #8B5CF6;
+    box-shadow: 0 0 10px #8B5CF6;
+}
+
+@keyframes floatTerminal {
+    0% {
+        transform: translateY(0) rotateY(-18deg) rotateX(8deg) translateZ(40px);
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), -30px 30px 80px rgba(99, 102, 241, 0.15);
+    }
+
+    100% {
+        transform: translateY(-25px) rotateY(-12deg) rotateX(4deg) translateZ(60px);
+        box-shadow: 0 50px 90px rgba(0, 0, 0, 0.9), -40px 40px 100px rgba(99, 102, 241, 0.25);
+    }
+}
+
+@keyframes floatNodes {
+    0% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+    }
+
+    100% {
+        transform: translateY(-20px) rotate(4deg) scale(1.05);
+    }
+}
+
+@media (max-width: 968px) {
+    .hero-section {
+        padding-top: 8rem;
+        min-height: auto;
+        padding-bottom: 4rem;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2.2rem, 10vw, 3rem);
+        margin-bottom: 1rem;
+        word-break: break-word;
+    }
+
+    .hero-subtitle {
+        margin: 0 auto 2.5rem auto;
+        font-size: 1.1rem;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-cta {
+        justify-content: center;
+        flex-direction: column;
+        width: 100%;
+        gap: 1rem;
+    }
+
+    .hero-cta .btn {
+        width: 100%;
+    }
+
+    .hero-visual {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+}

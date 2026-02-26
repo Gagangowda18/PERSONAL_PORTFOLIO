@@ -1,0 +1,134 @@
+.experience-section {
+    position: relative;
+    z-index: 10;
+}
+
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Premium Glowing Connector Line */
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 50px;
+    bottom: 0;
+    left: 30px;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--accent-3), var(--accent-1), transparent);
+    opacity: 0.8;
+    box-shadow: 0 0 15px var(--accent-3);
+    animation: pulseLine 4s infinite alternate;
+}
+
+@keyframes pulseLine {
+    0% {
+        opacity: 0.5;
+        box-shadow: 0 0 10px var(--accent-3);
+    }
+
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 25px var(--accent-1);
+    }
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 4rem;
+    padding: 2.5rem 3rem;
+    margin-left: 80px;
+    border-left: 1px solid transparent;
+}
+
+.timeline-item::after {
+    /* Glass hover effect from global styles is already inherited via .glass-panel */
+}
+
+.timeline-item:hover {
+    transform: translateX(10px) translateY(-5px);
+    border-left: 2px solid var(--accent-3);
+    box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(139, 92, 246, 0.3);
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 50px;
+    left: -58px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg-deep);
+    border: 3px solid var(--accent-3);
+    z-index: 2;
+    box-shadow: 0 0 0 6px rgba(139, 92, 246, 0.1), 0 0 20px var(--accent-3);
+    transition: all 0.4s var(--ease-spring);
+}
+
+.timeline-item:hover .timeline-dot {
+    transform: scale(1.5);
+    background: var(--accent-1);
+    border-color: var(--accent-1);
+    box-shadow: 0 0 0 10px rgba(99, 102, 241, 0.2), 0 0 30px var(--accent-1);
+}
+
+.timeline-content .duration {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-pure);
+    background: linear-gradient(90deg, var(--accent-3), var(--accent-1));
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+}
+
+.timeline-content .role {
+    font-size: 1.8rem;
+    font-family: var(--font-display);
+    margin-bottom: 0.5rem;
+    color: var(--text-pure);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.timeline-content .company {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--accent-4);
+    margin-bottom: 1.5rem;
+}
+
+.timeline-content .description {
+    color: var(--text-dark);
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+@media (max-width: 768px) {
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-item {
+        margin-left: 50px;
+        padding: 2rem;
+    }
+
+    .timeline-dot {
+        left: -37px;
+        width: 12px;
+        height: 12px;
+        top: 40px;
+    }
+
+    .timeline-content .role {
+        font-size: 1.4rem;
+    }
+}
